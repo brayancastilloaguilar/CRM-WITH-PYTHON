@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HKRELHR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="/css/styles.css?v=4" rel="stylesheet">
+</head>
+<body class="theme-bg noise text-white">
+    <div class="min-h-screen flex">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-slate-900/95 backdrop-blur-xl border-r border-white/10 hidden md:block">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">HK</span>
+                    </div>
+                    <span class="text-white font-semibold">HKRELHR</span>
+                </div>
+
+                <nav class="space-y-2">
+                    <button data-section="inicio" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition active">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
+                        </svg>
+                        Inicio
+                    </button>
+
+                    <button data-section="cliente" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                        Nuevo Cliente
+                    </button>
+
+                    <button data-section="venta" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Nueva Venta
+                    </button>
+
+                    <button data-section="historial-ventas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Historial de Ventas
+                    </button>
+
+                    <button data-section="ver-clientes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Ver Clientes
+                    </button>
+
+                    <button data-section="top-ventas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        Top Ventas
+                    </button>
+
+                    <button data-section="producto" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                        Producto
+                    </button>
+
+                    <button data-store-owner-only data-section="tienda" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18l-2 10a2 2 0 01-2 2H7a2 2 0 01-2-2L3 7zm0 0l2-4h14l2 4"></path>
+                        </svg>
+                        Tienda
+                    </button>
+
+                    <button data-section="mi-perfil" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Mi Perfil
+                    </button>
+
+                    <button data-section="referido" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"></path>
+                        </svg>
+                        Referido
+                    </button>
+
+                    <button data-superadmin-only data-section="superadmin" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6l2.09 4.26L19 11l-3.5 3.41L16.18 19 12 16.77 7.82 19l.68-4.59L5 11l4.91-.74L12 6z"></path>
+                        </svg>
+                        Superadmin
+                    </button>
+
+                    <button data-section="seguridad" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        Seguridad
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden fixed top-4 left-4 z-50">
+            <button id="mobileMenuBtn" class="bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-xl p-3 text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="mobileOverlay" class="md:hidden fixed inset-0 bg-black/50 z-40 hidden">
+            <aside class="w-64 h-full bg-slate-900/95 backdrop-blur-xl border-r border-white/10">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-sm">HK</span>
+                            </div>
+                            <span class="text-white font-semibold">HKRELHR</span>
+                        </div>
+                        <button id="closeMobileMenu" class="text-slate-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <nav class="space-y-2">
+                        <button data-section="inicio" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition active">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
+                            </svg>
+                            Inicio
+                        </button>
+
+                        <button data-section="cliente" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                            Nuevo Cliente
+                        </button>
+
+                        <button data-section="venta" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Nueva Venta
+                        </button>
+
+                        <button data-section="historial-ventas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                            Historial de Ventas
+                        </button>
+
+                        <button data-section="ver-clientes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            Ver Clientes
+                        </button>
+
+                        <button data-section="top-ventas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            Top Ventas
+                        </button>
+
+                        <button data-section="producto" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                            Producto
+                        </button>
+
+                        <button data-store-owner-only data-section="tienda" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18l-2 10a2 2 0 01-2 2H7a2 2 0 01-2-2L3 7zm0 0l2-4h14l2 4"></path>
+                            </svg>
+                            Tienda
+                        </button>
+
+                        <button data-section="mi-perfil" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Mi Perfil
+                        </button>
+
+                        <button data-section="referido" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"></path>
+                            </svg>
+                            Referido
+                        </button>
+
+                        <button data-superadmin-only data-section="superadmin" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6l2.09 4.26L19 11l-3.5 3.41L16.18 19 12 16.77 7.82 19l.68-4.59L5 11l4.91-.74L12 6z"></path>
+                            </svg>
+                            Superadmin
+                        </button>
+
+                        <button data-section="seguridad" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            Seguridad
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8 pt-16 md:pt-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 id="pageTitle" class="text-3xl md:text-4xl font-bold text-white">Dashboard Financiero</h1>
+                        <p id="pageSubtitle" class="mt-2 text-slate-400">Resumen de ingresos, egresos y métricas clave.</p>
+                    </div>
+                    <button id="logoutBtn" class="hidden md:inline-flex items-center justify-center rounded-3xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-500">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                        Cerrar sesión
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div id="content">
+                <!-- Inicio Section -->
+                <div id="section-inicio" class="section space-y-6">
+                    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-slate-400">Ingresos Totales</p>
+                                    <p id="totalIngresos" class="text-2xl font-bold text-emerald-400 mt-1">$0.00</p>
+                                </div>
+                                <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-slate-400">Egresos Totales</p>
+                                    <p id="totalEgresos" class="text-2xl font-bold text-red-400 mt-1">$0.00</p>
+                                </div>
+                                <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-slate-400">Balance</p>
+                                    <p id="balance" class="text-2xl font-bold text-blue-400 mt-1">$0.00</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-slate-400">Clientes</p>
+                                    <p id="totalClientes" class="text-2xl font-bold text-purple-400 mt-1">0</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-6 lg:grid-cols-2">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-lg font-semibold text-white mb-4">Resumen por periodo</h3>
+
+                            <div class="grid grid-cols-1 gap-3 md:hidden">
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Dia</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoDia" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoDia" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoDia" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Semana 1</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoSemana1" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoSemana1" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoSemana1" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Semana 2</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoSemana2" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoSemana2" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoSemana2" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Semana 3</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoSemana3" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoSemana3" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoSemana3" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Mes</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoMes" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoMes" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoMes" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm font-semibold text-white">Año</p>
+                                    <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+                                        <div><p class="text-slate-400">Ingresos</p><p data-period-prefix="periodoAnio" data-period-field="ingresos" class="text-emerald-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Egresos</p><p data-period-prefix="periodoAnio" data-period-field="egresos" class="text-red-300 font-semibold">$0.00</p></div>
+                                        <div><p class="text-slate-400">Balance</p><p data-period-prefix="periodoAnio" data-period-field="balance" class="text-blue-300 font-semibold">$0.00</p></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hidden md:block overflow-x-auto">
+                                <table class="min-w-full text-sm text-slate-300">
+                                    <thead>
+                                        <tr class="border-b border-slate-700 text-slate-400">
+                                            <th class="text-left py-2 pr-3">Periodo</th>
+                                            <th class="text-right py-2 px-3">Ingresos</th>
+                                            <th class="text-right py-2 px-3">Egresos</th>
+                                            <th class="text-right py-2 pl-3">Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-slate-800">
+                                            <td class="py-2 pr-3">Dia</td>
+                                            <td id="periodoDiaIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoDiaEgresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoDiaBalance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-800">
+                                            <td class="py-2 pr-3">Semana 1</td>
+                                            <td id="periodoSemana1Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoSemana1Egresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoSemana1Balance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-800">
+                                            <td class="py-2 pr-3">Semana 2</td>
+                                            <td id="periodoSemana2Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoSemana2Egresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoSemana2Balance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-800">
+                                            <td class="py-2 pr-3">Semana 3</td>
+                                            <td id="periodoSemana3Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoSemana3Egresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoSemana3Balance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-800">
+                                            <td class="py-2 pr-3">Mes</td>
+                                            <td id="periodoMesIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoMesEgresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoMesBalance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 pr-3">Año</td>
+                                            <td id="periodoAnioIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                            <td id="periodoAnioEgresos" class="py-2 px-3 text-right text-red-300">$0.00</td>
+                                            <td id="periodoAnioBalance" class="py-2 pl-3 text-right text-blue-300">$0.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-lg font-semibold text-white mb-4">Mejores periodos</h3>
+                            <div class="grid gap-3 md:grid-cols-2">
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-xs text-slate-400">Mejor dia</p>
+                                    <p id="bestDayLabel" class="text-sm font-semibold text-white mt-1">Sin datos</p>
+                                    <p id="bestDayBalance" class="text-lg font-bold text-emerald-300 mt-2">$0.00</p>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-xs text-slate-400">Mejor semana</p>
+                                    <p id="bestWeekLabel" class="text-sm font-semibold text-white mt-1">Sin datos</p>
+                                    <p id="bestWeekBalance" class="text-lg font-bold text-emerald-300 mt-2">$0.00</p>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-xs text-slate-400">Mejor mes</p>
+                                    <p id="bestMonthLabel" class="text-sm font-semibold text-white mt-1">Sin datos</p>
+                                    <p id="bestMonthBalance" class="text-lg font-bold text-emerald-300 mt-2">$0.00</p>
+                                </div>
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-xs text-slate-400">Mejor año</p>
+                                    <p id="bestYearLabel" class="text-sm font-semibold text-white mt-1">Sin datos</p>
+                                    <p id="bestYearBalance" class="text-lg font-bold text-emerald-300 mt-2">$0.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-6 lg:grid-cols-2">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-3">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Perfil de Usuario
+                            </h3>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-xl" id="userInitials"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold text-lg" id="userName"></h4>
+                                    <p class="text-slate-400 text-sm" id="userEmail"></p>
+                                    <p class="text-slate-400 text-sm" id="userRole"></p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-2 border-b border-slate-700">
+                                    <span class="text-slate-400">Usuario:</span>
+                                    <span class="text-white" id="userUsername"></span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-slate-700">
+                                    <span class="text-slate-400">Fecha de registro:</span>
+                                    <span class="text-white" id="userCreated"></span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-slate-700">
+                                    <span class="text-slate-400">Último acceso:</span>
+                                    <span class="text-white" id="userLastLogin"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-3">
+                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Estado del Sistema
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                                        <span class="text-slate-300">Base de datos</span>
+                                    </div>
+                                    <span class="text-emerald-400 font-medium">Conectada</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                                        <span class="text-slate-300">API</span>
+                                    </div>
+                                    <span class="text-emerald-400 font-medium">Activa</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                                        <span class="text-slate-300">Sesión</span>
+                                    </div>
+                                    <span class="text-emerald-400 font-medium">Autenticada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mi Perfil Section -->
+                <div id="section-mi-perfil" class="section hidden">
+                    <div class="max-w-3xl">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-8 shadow-lg">
+                            <h2 class="text-2xl font-bold text-white mb-2">Mi Perfil</h2>
+                            <p class="text-slate-400 mb-8">Información de tu cuenta y datos personales</p>
+
+                            <div id="profileExpiredNotice" class="hidden mb-6 rounded-2xl border border-red-500/40 bg-red-500/10 p-4">
+                                <p class="text-sm font-semibold text-red-300">Tu membresia esta vencida.</p>
+                                <p class="mt-1 text-sm text-red-200">Debes renovar para seguir usando el sistema.</p>
+                                <a href="/contratar" class="mt-3 inline-flex rounded-xl border border-red-400/40 px-3 py-2 text-xs font-bold text-red-200 hover:bg-red-400/10">Ir a pagar membresia</a>
+                            </div>
+
+                            <div class="flex items-center gap-6 mb-8 pb-8 border-b border-slate-700">
+                                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-2xl" id="profileInitials"></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-semibold text-white" id="profileName"></h3>
+                                    <p class="text-slate-400" id="profileUsername"></p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                                        <p class="text-sm text-slate-400 mb-2">ID de Usuario</p>
+                                        <p class="text-lg font-semibold text-white" id="profileId"></p>
+                                    </div>
+                                    <div id="profileTelegramIdContainer" class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hidden">
+                                        <p class="text-sm text-slate-400 mb-2">Telegram ID</p>
+                                        <p class="text-lg font-semibold text-white" id="profileTelegramId"></p>
+                                    </div>
+
+                                    <div id="profileChatIdContainer" class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hidden">
+                                        <p class="text-sm text-slate-400 mb-2">Chat ID Telegram</p>
+                                        <p class="text-lg font-semibold text-white" id="profileChatId"></p>
+                                    </div>
+
+                                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700 md:col-span-2">
+                                        <p class="text-sm text-slate-400 mb-3">Nivel de Membresía</p>
+                                        <div class="flex flex-wrap items-start gap-4">
+                                            <div>
+                                                <p class="text-xl font-bold text-white" id="profileMembership"></p>
+                                                <p class="text-sm text-slate-400 mt-1" id="profileMembershipExpiry"></p>
+                                            </div>
+                                            <div id="profileMembershipBadge" class="flex flex-col items-center justify-center rounded-2xl px-5 py-3 min-w-[90px] text-center hidden">
+                                                <span class="text-3xl font-extrabold leading-none" id="profileDaysLeft"></span>
+                                                <span class="text-xs mt-1 font-medium" id="profileDaysLabel"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                                        <p class="text-sm text-slate-400 mb-2">Ally ID</p>
+                                        <p class="text-lg font-semibold text-white" id="profileAllyId"></p>
+                                    </div>
+
+                                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                                        <p class="text-sm text-slate-400 mb-2">Fecha de Registro</p>
+                                        <p class="text-lg font-semibold text-white" id="profileCreated"></p>
+                                    </div>
+
+                                    <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                                        <p class="text-sm text-slate-400 mb-2">Último Acceso</p>
+                                        <p class="text-lg font-semibold text-white" id="profileLastActivity"></p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                                    <div class="bg-state-800/50 p-4 rounded-xl border border-emerald-500/30 flex items-center gap-3">
+                                        <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                                        <div>
+                                            <p class="text-sm text-slate-400">Estado</p>
+                                            <p class="font-semibold text-emerald-400" id="profileStatus">Activo</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 flex items-center gap-3">
+                                        <div class="w-3 h-3 bg-slate-400 rounded-full"></div>
+                                        <div>
+                                            <p class="text-sm text-slate-400">Prohibido</p>
+                                            <p class="font-semibold text-white" id="profileBanned">No</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nuevo Cliente Section -->
+                <div id="section-cliente" class="section hidden">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-8 shadow-lg">
+                            <h2 class="text-2xl font-bold text-white mb-6">Registrar Nuevo Cliente</h2>
+
+                            <form id="clienteForm" class="space-y-6">
+                                <div class="grid gap-6 md:grid-cols-2">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+                                        <input type="text" id="clienteNombre" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Apellido</label>
+                                        <input type="text" id="clienteApellido" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                                    <input type="email" id="clienteEmail" required
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Teléfono</label>
+                                    <input type="tel" id="clienteTelefono"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                </div>
+
+                                <div id="clienteMessage" class="text-sm"></div>
+
+                                <button type="submit" id="clienteSubmitBtn"
+                                        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-6 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                    Registrar Cliente
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nueva Venta Section -->
+                <div id="section-venta" class="section hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-8 shadow-lg">
+                            <h2 class="text-2xl font-bold text-white mb-6">Registrar Nueva Venta</h2>
+
+                            <div class="grid gap-6 md:grid-cols-2">
+                                <!-- Formulario izquierda -->
+                                <form id="ventaForm" class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Cliente</label>
+                                        <select id="ventaCliente" required
+                                                class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white focus:border-blue-500 focus:outline-none transition">
+                                            <option value="">Seleccionar cliente...</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Producto/Servicio</label>
+                                        <select id="ventaProducto" required
+                                                class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white focus:border-blue-500 focus:outline-none transition">
+                                            <option value="">Seleccionar producto/servicio...</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Cantidad</label>
+                                        <input type="number" id="ventaCantidad" min="1" value="1" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Total</label>
+                                        <input type="number" id="ventaTotal" readonly
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white bg-slate-700/50 cursor-not-allowed">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Notas</label>
+                                        <textarea id="ventaNotas" rows="3"
+                                                  class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition"></textarea>
+                                    </div>
+
+                                    <div id="ventaMessage" class="text-sm"></div>
+
+                                    <button type="submit" id="ventaSubmitBtn"
+                                            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-6 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                        Registrar Venta
+                                    </button>
+                                </form>
+
+                                <!-- Resumen derecha -->
+                                <div class="space-y-4">
+                                    <div class="rounded-xl border border-blue-500/20 bg-blue-900/30 p-4">
+                                        <p class="text-sm text-slate-400 mb-2">🧾 INFORMACION DEL PRODUCTO</p>
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-slate-400">Precio Público:</span>
+                                                <span id="infoPrecioPublico" class="text-white font-semibold">-</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-slate-400">Inversión Unitaria:</span>
+                                                <span id="infoInversion" class="text-white font-semibold">-</span>
+                                            </div>
+                                            <div class="border-t border-white/10 pt-2">
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-slate-400">Ganancia Unitaria:</span>
+                                                    <span id="infoGananciaUnitaria" class="text-emerald-400 font-semibold">-</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="rounded-xl border border-emerald-500/20 bg-emerald-900/30 p-4">
+                                        <p class="text-sm text-slate-400 mb-2">📈 RESUMEN DE VENTA</p>
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-slate-400">Total Inversión:</span>
+                                                <span id="resumenInversionTotal" class="text-red-400 font-semibold">$0.00</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-slate-400">Total Ingresos:</span>
+                                                <span id="resumenIngresosTotal" class="text-blue-400 font-semibold">$0.00</span>
+                                            </div>
+                                            <div class="border-t border-white/10 pt-2">
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-slate-400">Ganancia Total:</span>
+                                                    <span id="resumenGananciaTotal" class="text-emerald-400 font-bold text-lg">$0.00</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Link WhatsApp resultado -->
+                                    <div id="ventaResultado" class="hidden">
+                                        <div class="rounded-xl border border-green-500/30 bg-green-900/20 p-4">
+                                            <p class="text-sm text-emerald-300 font-semibold mb-3">✅ ¡Venta registrada!</p>
+                                            <a id="ventaWhatsAppLink" 
+                                               href="#" 
+                                               target="_blank"
+                                               class="block w-full bg-green-600 hover:bg-green-500 text-white font-semibold py-3 px-4 rounded-xl text-center transition">
+                                                📩 Enviar recibo por WhatsApp
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Ventas Section -->
+                <div id="section-historial-ventas" class="section hidden">
+                    <div class="space-y-6">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h2 class="text-xl font-bold text-white mb-4">Historial de Ventas</h2>
+                            <div id="historialVentasContent" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                    <p>Cargando historial de ventas...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ver Clientes Section -->
+                <div id="section-ver-clientes" class="section hidden">
+                    <div class="space-y-6">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h2 class="text-xl font-bold text-white mb-4">Lista de Clientes</h2>
+                            <div class="mb-4 rounded-2xl border border-blue-500/20 bg-blue-900/70 p-4 text-sm text-slate-200">
+                                <p class="font-semibold text-white">Soporte para clientes</p>
+                                <p class="mt-2 text-slate-300">Si necesitas ayuda con un cliente o una operación, contacta a soporte:</p>
+                                <ul class="mt-2 list-disc list-inside text-slate-300">
+                                    <li>Email: <span class="text-blue-300">soporte@hkrelhr.online</span></li>
+                                    <li>Teléfono: <span class="text-blue-300">+52 55 1234 5678</span></li>
+                                    <li>WhatsApp: <span class="text-blue-300">+52 55 1234 5678</span></li>
+                                </ul>
+                            </div>
+                            <div id="verClientesContent" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                    <p>Cargando lista de clientes...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Ventas Section -->
+                <div id="section-top-ventas" class="section hidden">
+                    <div class="space-y-6">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h2 class="text-xl font-bold text-white mb-4">Top Ventas del Mes</h2>
+                            <div id="topVentasContent" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                    <p>No hay datos de ventas disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto Section -->
+                <div id="section-producto" class="section hidden">
+                    <div class="space-y-6">
+                        <!-- Agregar Producto -->
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h2 class="text-xl font-bold text-white mb-4">Agregar Nuevo Producto/Servicio</h2>
+
+                            <form id="productoForm" class="space-y-6">
+                                <div class="grid gap-6 md:grid-cols-2">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+                                        <input type="text" id="productoNombre" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Tipo</label>
+                                        <select id="productoTipo" required
+                                                class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white focus:border-blue-500 focus:outline-none transition">
+                                            <option value="producto">Producto</option>
+                                            <option value="servicio">Servicio</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid gap-6 md:grid-cols-2">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Inversion</label>
+                                        <input type="number" id="productoInversion" step="0.01" min="0" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Precio al cliente</label>
+                                        <input type="number" id="productoPrecioPublico" step="0.01" min="0" required
+                                               class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Descripción</label>
+                                    <textarea id="productoDescripcion" rows="3"
+                                              class="w-full px-4 py-3 rounded-xl border border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none transition"></textarea>
+                                </div>
+
+                                <div id="productoMessage" class="text-sm"></div>
+
+                                <button type="submit" id="productoSubmitBtn"
+                                        class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-6 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                    Agregar Producto/Servicio
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Lista de Productos -->
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-xl font-bold text-white">Productos y Servicios</h2>
+                                <div class="flex gap-2 flex-wrap">
+                                    <button id="filterAllBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition">
+                                        Todos
+                                    </button>
+                                    <button id="filterProductosBtn" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition">
+                                        Productos
+                                    </button>
+                                    <button id="filterServiciosBtn" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition">
+                                        Servicios
+                                    </button>
+                                    <button id="filterActivosBtn" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition">
+                                        Activos
+                                    </button>
+                                    <button id="filterInactivosBtn" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg hover:bg-slate-600 transition">
+                                        Inactivos
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="productosContent" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                    </svg>
+                                    <p>Cargando productos...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tienda Section -->
+                <div id="section-tienda" class="section hidden">
+                    <div class="space-y-6">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-2xl font-bold text-white">Tienda del Usuario</h2>
+                                    <p class="text-slate-400">Pedidos recibidos y estado de liquidación por parte del superadmin.</p>
+                                </div>
+                                <a id="storeOwnerPublicLink" href="#" target="_blank" class="rounded-xl border border-cyan-400/40 px-4 py-2 text-sm font-bold text-cyan-300 hover:bg-cyan-400/10 hidden">Abrir tienda pública</a>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                            <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                                <p class="text-xs text-slate-400">Pedidos totales</p>
+                                <p id="storeOwnerTotalOrders" class="text-2xl font-bold text-white">0</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                                <p class="text-xs text-slate-400">Pedidos pagados</p>
+                                <p id="storeOwnerPaidOrders" class="text-2xl font-bold text-emerald-300">0</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                                <p class="text-xs text-slate-400">Por liquidar</p>
+                                <p id="storeOwnerPendingPayout" class="text-2xl font-bold text-amber-300">$0.00</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                                <p class="text-xs text-slate-400">Ya liquidado</p>
+                                <p id="storeOwnerPaidOut" class="text-2xl font-bold text-cyan-300">$0.00</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4 text-sm text-slate-300">
+                                <div>
+                                    <p class="text-slate-400">Estado tienda</p>
+                                    <p id="storeOwnerStatus" class="mt-1 font-semibold text-white">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400">Slug</p>
+                                    <p id="storeOwnerSlug" class="mt-1 font-semibold text-white">-</p>
+                                </div>
+                                <div class="xl:col-span-2">
+                                    <p class="text-slate-400">Motivo de suspensión</p>
+                                    <p id="storeOwnerSuspendedReason" class="mt-1 font-semibold text-white">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg overflow-x-auto">
+                            <h3 class="text-xl font-bold text-white mb-4">Pedidos recientes de tienda</h3>
+                            <div id="storeOwnerOrders" class="min-w-[980px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referido Section -->
+            <div id="section-referido" class="section hidden">
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                        <h2 class="text-2xl font-bold text-white mb-2">Programa de Referidos</h2>
+                        <p class="text-slate-400">Ganas 20% por cada compra validada con tu código.</p>
+                    </div>
+
+                    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+                        <div class="rounded-[24px] border border-cyan-500/20 bg-slate-900/90 p-6 shadow-lg">
+                            <p class="text-sm text-slate-400">Tu código de referido</p>
+                            <p id="referralCode" class="text-2xl font-bold text-cyan-300 mt-1">-</p>
+                            <p class="text-xs text-slate-500 mt-2">Comparte este link para que se aplique tu 20% automáticamente.</p>
+                            <div class="mt-3 flex gap-2">
+                                <input id="referralLink" type="text" readonly value="" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-xs text-slate-200">
+                                <button id="copyReferralLinkBtn" type="button" class="rounded-xl border border-cyan-400/40 px-3 py-2 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400/10">Copiar</button>
+                            </div>
+                            <p id="copyReferralStatus" class="text-xs text-cyan-300 mt-2"></p>
+                        </div>
+                        <div class="rounded-[24px] border border-emerald-500/20 bg-slate-900/90 p-6 shadow-lg">
+                            <p class="text-sm text-slate-400">Total ganado (20%)</p>
+                            <p id="referralEarned" class="text-2xl font-bold text-emerald-300 mt-1">$0.00</p>
+                        </div>
+                        <div class="rounded-[24px] border border-lime-500/20 bg-slate-900/90 p-6 shadow-lg">
+                            <p class="text-sm text-slate-400">Ganado hoy</p>
+                            <p id="referralEarnedToday" class="text-2xl font-bold text-lime-300 mt-1">$0.00</p>
+                        </div>
+                        <div class="rounded-[24px] border border-sky-500/20 bg-slate-900/90 p-6 shadow-lg">
+                            <p class="text-sm text-slate-400">Total ya pagado</p>
+                            <p id="referralPaidTotal" class="text-2xl font-bold text-sky-300 mt-1">$0.00</p>
+                        </div>
+                        <div class="rounded-[24px] border border-amber-500/20 bg-slate-900/90 p-6 shadow-lg">
+                            <p class="text-sm text-slate-400">Referidos con pago validado</p>
+                            <p id="referralPaidCount" class="text-2xl font-bold text-amber-300 mt-1">0</p>
+                            <p id="referralPending" class="text-xs text-slate-500 mt-2">Pendientes: 0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Superadmin Section -->
+            <div id="section-superadmin" class="section hidden">
+                <div class="max-w-7xl mx-auto space-y-6">
+                    <div class="rounded-[24px] border border-amber-500/20 bg-slate-900/90 p-6 shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">Centro de Control Superadmin</h2>
+                                <p class="text-slate-400">Control absoluto de usuarios, membresías y pagos del sistema.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="superadminScanMemberships" class="rounded-xl border border-cyan-400/40 px-4 py-2 text-sm font-bold text-cyan-300 hover:bg-cyan-400/10">Escanear vencimientos</button>
+                                <button id="superadminRefresh" class="rounded-xl border border-amber-400/40 px-4 py-2 text-sm font-bold text-amber-300 hover:bg-amber-400/10">Actualizar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Ingresos Totales</p>
+                            <p id="saTotalIngresos" class="text-2xl font-bold text-emerald-300">$0.00</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Egresos Totales</p>
+                            <p id="saTotalEgresos" class="text-2xl font-bold text-rose-300">$0.00</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Balance</p>
+                            <p id="saTotalBalance" class="text-2xl font-bold text-cyan-300">$0.00</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Clientes</p>
+                            <p id="saTotalClients" class="text-2xl font-bold text-amber-300">0</p>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-3">
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Usuarios totales</p>
+                            <p id="saTotalUsers" class="text-xl font-bold text-white">0</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Pagos totales</p>
+                            <p id="saTotalPayments" class="text-xl font-bold text-white">0</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-4">
+                            <p class="text-xs text-slate-400">Comisiones de referidos</p>
+                            <p id="saReferralCommission" class="text-xl font-bold text-white">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg overflow-x-auto">
+                        <div class="mb-4">
+                            <h3 class="text-xl font-bold text-white">Compras de Usuarios por Periodo</h3>
+                            <p class="text-sm text-slate-400">Resumen de membresias pagadas con ingresos, egresos, balance y clientes unicos.</p>
+                        </div>
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-700 text-left text-slate-300">
+                                    <th class="py-2 pr-3">Periodo</th>
+                                    <th class="py-2 px-3 text-right">Ingresos</th>
+                                    <th class="py-2 px-3 text-right">Egresos</th>
+                                    <th class="py-2 px-3 text-right">Balance</th>
+                                    <th class="py-2 pl-3 text-right">Clientes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-200">
+                                <tr class="border-b border-slate-800">
+                                    <td class="py-2 pr-3">Día actual</td>
+                                    <td id="saPeriodoDiaIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoDiaEgresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoDiaBalance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoDiaClientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800">
+                                    <td class="py-2 pr-3">Semana 1</td>
+                                    <td id="saPeriodoSemana1Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana1Egresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana1Balance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana1Clientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800">
+                                    <td class="py-2 pr-3">Semana 2</td>
+                                    <td id="saPeriodoSemana2Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana2Egresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana2Balance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana2Clientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800">
+                                    <td class="py-2 pr-3">Semana 3</td>
+                                    <td id="saPeriodoSemana3Ingresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana3Egresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana3Balance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoSemana3Clientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                                <tr class="border-b border-slate-800">
+                                    <td class="py-2 pr-3">Mes actual</td>
+                                    <td id="saPeriodoMesIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoMesEgresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoMesBalance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoMesClientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3">Año actual</td>
+                                    <td id="saPeriodoAnioIngresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoAnioEgresos" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoAnioBalance" class="py-2 px-3 text-right">$0.00</td>
+                                    <td id="saPeriodoAnioClientes" class="py-2 pl-3 text-right">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid gap-6 lg:grid-cols-2">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-xl font-bold text-white mb-4">Crear Membresía Manual</h3>
+                            <div class="grid gap-3 md:grid-cols-2">
+                                <input id="saCreateUsername" type="text" placeholder="Username" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreatePassword" type="text" placeholder="Contraseña inicial" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateTlgId" type="text" placeholder="Telegram ID (opcional)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateChatId" type="text" placeholder="Chat ID (opcional)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <select id="saCreatePlan" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white">
+                                    <option value="semanal">semanal</option>
+                                    <option value="quincenal">quincenal</option>
+                                    <option value="mensual" selected>mensual</option>
+                                    <option value="suprema">suprema</option>
+                                    <option value="admin">admin</option>
+                                </select>
+                                <input id="saCreateDays" type="number" min="1" max="365" placeholder="Duración días (opcional)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateAllyId" type="text" placeholder="Ally ID (opcional)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 md:col-span-2">
+                                <input id="saCreateStoreSlug" type="text" placeholder="Slug tienda (solo suprema)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateStoreTitle" type="text" placeholder="Titulo tienda" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateStoreEmail" type="email" placeholder="Correo tienda" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <input id="saCreateStoreAppPassword" type="text" placeholder="App password tienda" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <textarea id="saCreateStoreDescription" rows="3" placeholder="Descripcion corta tienda" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 md:col-span-2"></textarea>
+                                <label class="flex items-center gap-2 text-sm text-slate-300 md:col-span-2">
+                                    <input id="saCreateStoreEnabled" type="checkbox" class="rounded border-slate-700">
+                                    Activar tienda al crear usuario
+                                </label>
+                            </div>
+                            <div class="mt-4 flex flex-wrap items-center gap-2">
+                                <button id="saCreateMembershipBtn" class="rounded-xl border border-emerald-400/40 px-4 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-400/10">Crear membresía</button>
+                                <p id="saCreateMembershipStatus" class="text-xs text-slate-400"></p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-xl font-bold text-white mb-4">Notificaciones del Superadmin</h3>
+                            <div class="grid gap-3 md:grid-cols-2">
+                                <select id="saNotifyTargetType" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white">
+                                    <option value="active" selected>Usuarios activos</option>
+                                    <option value="all">Todos</option>
+                                    <option value="inactive">Inactivos</option>
+                                    <option value="expiring_24h">Vencen en 24h</option>
+                                    <option value="single">Usuario puntual</option>
+                                </select>
+                                <input id="saNotifyUserId" type="number" min="1" placeholder="User ID (si es puntual)" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <textarea id="saNotifyMessage" rows="4" placeholder="Escribe el mensaje a enviar por Telegram" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500 md:col-span-2"></textarea>
+                            </div>
+                            <div class="mt-4 flex flex-wrap items-center gap-2">
+                                <button id="saSendNotificationBtn" class="rounded-xl border border-fuchsia-400/40 px-4 py-2 text-sm font-bold text-fuchsia-300 hover:bg-fuchsia-400/10">Enviar notificación</button>
+                                <p id="saSendNotificationStatus" class="text-xs text-slate-400"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg overflow-x-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white">Usuarios del Sistema</h3>
+                            <div class="flex gap-2">
+                                <input id="saUsersSearch" type="text" placeholder="Buscar usuario, ally o tlg id" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <button id="saUsersSearchBtn" class="rounded-xl border border-blue-400/40 px-4 py-2 text-sm font-bold text-blue-300 hover:bg-blue-400/10">Buscar</button>
+                            </div>
+                        </div>
+                        <div id="superadminUsers" class="min-w-[900px]"></div>
+                        <div id="superadminUsersPagination" class="mt-4 flex items-center justify-between"></div>
+                    </div>
+
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-4">Detalle de Usuario</h3>
+                        <div id="superadminUserDetail" class="text-sm text-slate-300">Selecciona "Ver info" en un usuario para ver su detalle.</div>
+                    </div>
+
+                    <div id="superadminEditUserSection" class="hidden rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-white mb-6">Editar Usuario</h3>
+                        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Username</label>
+                                <input id="editUserUsername" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Telegram ID (tlg_id)</label>
+                                <input id="editUserTlgId" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Chat ID de Telegram</label>
+                                <input id="editUserChatId" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Plan de Membresía</label>
+                                <select id="editUserMembership" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                                    <option value="basic">basic</option>
+                                    <option value="semanal">semanal</option>
+                                    <option value="quincenal">quincenal</option>
+                                    <option value="mensual">mensual</option>
+                                    <option value="suprema">suprema</option>
+                                    <option value="premium">premium</option>
+                                    <option value="admin">admin</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Ally ID</label>
+                                <input id="editUserAllyId" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Nueva Contraseña (opcional)</label>
+                                <input id="editUserPassword" type="password" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white" placeholder="Dejar vacío para no cambiar">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Slug tienda</label>
+                                <input id="editUserStoreSlug" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Titulo tienda</label>
+                                <input id="editUserStoreTitle" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Correo tienda</label>
+                                <input id="editUserStoreEmail" type="email" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">App password tienda</label>
+                                <input id="editUserStoreAppPassword" type="text" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white" placeholder="Solo si deseas actualizarla">
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Descripcion tienda</label>
+                                <textarea id="editUserStoreDescription" rows="3" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white"></textarea>
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Motivo de suspension tienda</label>
+                                <textarea id="editUserStoreSuspendedReason" rows="2" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Vencimiento Membresía</label>
+                                <input id="editUserExpires" type="datetime-local" class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-white">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="editUserActive" type="checkbox" class="rounded border-slate-700">
+                                    <span class="text-sm font-medium text-slate-300">Activo</span>
+                                </label>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="editUserBanned" type="checkbox" class="rounded border-slate-700">
+                                    <span class="text-sm font-medium text-slate-300">Baneado</span>
+                                </label>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="editUserSuperadmin" type="checkbox" class="rounded border-slate-700">
+                                    <span class="text-sm font-medium text-slate-300">Super Admin</span>
+                                </label>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input id="editUserStoreEnabled" type="checkbox" class="rounded border-slate-700">
+                                    <span class="text-sm font-medium text-slate-300">Tienda activa</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <button id="saveUserEditBtn" class="rounded-xl border border-emerald-400/40 px-4 py-2 text-sm font-bold text-emerald-300 hover:bg-emerald-400/10">Guardar cambios</button>
+                            <button id="cancelUserEditBtn" class="rounded-xl border border-slate-500/40 px-4 py-2 text-sm font-bold text-slate-300 hover:bg-slate-500/10">Cancelar</button>
+                            <p id="editUserStatus" class="text-xs text-slate-400"></p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg overflow-x-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white">Historial de Pagos</h3>
+                            <div class="flex gap-2">
+                                <input id="saPaymentsSearch" type="text" placeholder="Buscar pago, cliente, contacto" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <select id="saPaymentsStatus" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white">
+                                    <option value="">Todos</option>
+                                    <option value="pending">pending</option>
+                                    <option value="paid">paid</option>
+                                    <option value="consumed">consumed</option>
+                                    <option value="expired">expired</option>
+                                </select>
+                                <button id="saPaymentsSearchBtn" class="rounded-xl border border-blue-400/40 px-4 py-2 text-sm font-bold text-blue-300 hover:bg-blue-400/10">Filtrar</button>
+                            </div>
+                        </div>
+                        <div id="superadminPayments" class="min-w-[980px]"></div>
+                        <div id="superadminPaymentsPagination" class="mt-4 flex items-center justify-between"></div>
+                    </div>
+
+                    <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg overflow-x-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Liquidaciones de Tienda</h3>
+                                <p class="text-sm text-slate-400">Estos cobros pertenecen al usuario dueño. Aquí decides si siguen pendientes o si ya se le pagaron.</p>
+                            </div>
+                            <div class="flex gap-2 flex-wrap">
+                                <input id="saStoreOrdersSearch" type="text" placeholder="Buscar dueño, pedido o cliente" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder-slate-500">
+                                <select id="saStoreOrdersPayoutStatus" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white">
+                                    <option value="">Liquidación: todas</option>
+                                    <option value="pending">pending</option>
+                                    <option value="paid">paid</option>
+                                </select>
+                                <select id="saStoreOrdersOrderStatus" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-white">
+                                    <option value="">Pedido: todos</option>
+                                    <option value="pending">pending</option>
+                                    <option value="paid">paid</option>
+                                    <option value="fulfilled">fulfilled</option>
+                                    <option value="cancelled">cancelled</option>
+                                </select>
+                                <button id="saStoreOrdersSearchBtn" class="rounded-xl border border-blue-400/40 px-4 py-2 text-sm font-bold text-blue-300 hover:bg-blue-400/10">Filtrar</button>
+                            </div>
+                        </div>
+                        <div id="superadminStoreOrders" class="min-w-[1080px]"></div>
+                        <div id="superadminStoreOrdersPagination" class="mt-4 flex items-center justify-between"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seguridad Section -->
+            <div id="section-seguridad" class="section hidden">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid gap-6">
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-3">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Sesiones Activas
+                            </h3>
+                            <div id="activeSessions" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <p>Cargando sesiones activas...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-[24px] border border-white/10 bg-slate-900/90 p-6 shadow-lg">
+                            <h3 class="text-xl font-semibold text-white mb-6 flex items-center gap-3">
+                                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                                Logs de Seguridad
+                            </h3>
+                            <div id="securityLogs" class="space-y-4">
+                                <div class="text-center text-slate-400 py-8">
+                                    <svg class="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                    <p>Cargando logs de seguridad...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js?v=25"></script>
+</body>
+</html>

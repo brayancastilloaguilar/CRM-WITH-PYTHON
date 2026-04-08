@@ -1,0 +1,126 @@
+RESUMEN DE CAMBIOS - 2026-04-06
+Proyecto: CRM HKRELHR
+
+1) OBJETIVO GENERAL DEL DIA
+- Levantar sistema local/global.
+- Configurar webhook de Telegram con ngrok.
+- Arreglar validacion de pagos SPIN.
+- Ajustar registro para requerir Telegram ID (tlg_id).
+- Enviar credenciales por Telegram al crear cuenta.
+
+2) CAMBIOS REALIZADOS EN BACKEND
+
+2.1 Archivo: backend/api/v1/endpoints/users.py
+- register_user cambio de sync a async:
+  - Antes: def register_user(...)
+  - Ahora: async def register_user(...)
+- tlg_id se valida como obligatorio en registro.
+- Se mantiene validacion de tlg_id unico.
+- Se agrega envio de mensaje Telegram al crear cuenta con:
+  - usuario
+  - contrasena
+  - plan
+  - URL de login
+- Se removio la linea de advertencia de cambio de contrasena que se habia agregado.
+
+2.2 Archivo: backend/schemas/__init__.py
+- UserCreate ahora exige tlg_id obligatorio:
+  - Se agrego: tlg_id: int
+
+2.3 Archivo: backend/api/v1/endpoints/payments.py
+- Mejora en matching de pagos por correo:
+  - _process_payment_notification ahora busca intent con status en ["pending", "expired"].
+  - Esto evita perder validacion si la orden expiro pero el pago entro.
+- Nueva funcion interna:
+  - _sync_recent_spin_emails(db, max_messages=20)
+  - Lee correos recientes de SPIN por IMAP y procesa pagos.
+- Endpoint GET /api/v1/payments/my-intent:
+  - Ahora ejecuta sincronizacion de correos antes de devolver estado.
+  - Resultado: al pulsar verificar estado, se intenta validar pago automaticamente.
+
+3) CAMBIOS REALIZADOS EN FRONTEND
+
+3.1 Archivo: frontend/public/contratar.html
+- Campo Telegram ID del formulario de registro post-pago:
+  - Antes: opcional.
+  - Ahora: requerido (required) y placeholder actualizado.
+- En submit de registerForm:
+  - Validacion explicita si falta tlg_id.
+  - payload ahora envia siempre tlg_id como Number(tlgIdRaw).
+- Esto evita errores 422/400 en /api/v1/users/register por tlg_id faltante.
+
+4) AUTOMATIZACION WEBHOOK TELEGRAM
+
+4.1 Archivo: setup_telegram_webhook.py (creado y luego mejorado)
+- Configura webhook de Telegram:
+  - deleteWebhook
+  - setWebhook
+  - getWebhookInfo
+- Mejora aplicada:
+  - Auto-descubre URL de ngrok desde http://127.0.0.1:4040/api/tunnels
+  - Solo pide URL manual si no detecta ngrok.
+
+5) AUTOMATIZACION DE PAGOS SPIN
+
+5.1 Archivo: process_payments.py (creado)
+- Script manual para leer IMAP, extraer monto, y marcar PaymentIntent como paid.
+- Util para destrabar pagos inmediatos.
+
+5.2 Archivo: manage_payments.py (creado)
+- Utilidad CLI para:
+  - Ver pendientes
+  - Ver pagados
+  - Procesar pagos
+  - Ver detalles
+  - Procesar via API
+
+6) CAMBIO DE CONFIGURACION IMPORTANTE
+
+6.1 Archivo: .env
+- DATABASE_URL se cambio a SQLite local:
+  - DATABASE_URL=sqlite:///./orm_database.db
+- Motivo: evitar bloqueo por psycopg2/PostgreSQL en entorno actual Windows.
+
+7) ESTADO OPERATIVO AL CIERRE
+- Pago pendiente detectado y validado correctamente en el dia:
+  - Intent ID 4, monto 35.89 -> status paid
+- Ya no habia pagos pendientes al cierre.
+- Registro exige tlg_id y frontend ya envia el valor correctamente.
+- Webhook Telegram configurado usando ngrok.
+
+8) URLS USADAS HOY
+- Local red: http://10.194.18.250:8000
+- Contratar local red: http://10.194.18.250:8000/contratar
+- Login local red: http://10.194.18.250:8000/login
+- ngrok (temporal): https://704c-189-203-13-176.ngrok-free.app
+- Contratar ngrok: https://704c-189-203-13-176.ngrok-free.app/contratar
+
+Nota: La URL de ngrok expira. Si cambia, re-ejecutar setup_telegram_webhook.py.
+
+9) COMANDOS CLAVE PARA MANANA
+
+9.1 Levantar backend
+c:/Users/PC/Desktop/CRM/.venv/Scripts/python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
+
+9.2 Levantar ngrok
+(ubicado en Downloads\ngrok)
+.\ngrok.exe http 8000
+
+9.3 Reconfigurar webhook Telegram (si cambia URL ngrok)
+c:/Users/PC/Desktop/CRM/.venv/Scripts/python.exe setup_telegram_webhook.py
+
+9.4 Ver pagos pendientes
+c:/Users/PC/Desktop/CRM/.venv/Scripts/python.exe manage_payments.py pending
+
+9.5 Forzar procesamiento de pagos
+c:/Users/PC/Desktop/CRM/.venv/Scripts/python.exe process_payments.py
+
+10) CHECKLIST RAPIDO PARA CONTINUAR MANANA
+- [ ] Verificar backend arriba en puerto 8000.
+- [ ] Verificar ngrok activo.
+- [ ] Reconfirmar webhook Telegram con setup_telegram_webhook.py.
+- [ ] Probar flujo completo:
+      crear intent -> pagar -> verificar estado -> registro -> mensaje Telegram.
+- [ ] Si algun pago no valida, correr process_payments.py y revisar monto exacto.
+
+FIN DEL RESUMEN

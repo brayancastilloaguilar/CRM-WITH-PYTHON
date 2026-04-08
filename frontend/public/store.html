@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - HKRELHR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #ecf4f7;
+            --muted: #9fb2bb;
+            --brand: #ff8e4c;
+            --brand2: #5fd1c7;
+        }
+        body {
+            font-family: "Manrope", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1100px 640px at -10% -20%, rgba(255, 142, 76, 0.25), transparent 55%),
+                radial-gradient(820px 460px at 110% 0%, rgba(95, 209, 199, 0.20), transparent 52%),
+                linear-gradient(160deg, #07131b 0%, #0c1e27 45%, #102a2d 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+        .glass { background: rgba(12, 28, 37, 0.76); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(14px); }
+    </style>
+</head>
+<body>
+    <main class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-12">
+        <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300/80">Tienda virtual</p>
+                <h1 id="storeTitle" class="mt-2 text-4xl font-extrabold text-white">Cargando tienda...</h1>
+                <p id="storeDescription" class="mt-3 max-w-2xl text-sm text-slate-300">Espera un momento mientras cargamos los productos.</p>
+            </div>
+            <a href="/" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10">Volver a HKRELHR</a>
+        </header>
+
+        <section id="storeMeta" class="mb-8 grid gap-4 md:grid-cols-3"></section>
+
+        <section>
+            <div class="mb-5 flex items-center justify-between gap-3">
+                <h2 class="text-2xl font-bold text-white">Productos disponibles</h2>
+                <p id="storeProductCount" class="text-sm text-slate-400">0 productos</p>
+            </div>
+            <div id="storeProducts" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section id="checkoutSection" class="mt-10 hidden">
+            <div class="glass rounded-3xl p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-white">Finalizar pedido</h2>
+                <p id="checkoutProductInfo" class="mt-2 text-sm text-slate-300">Selecciona un producto para continuar.</p>
+
+                <form id="storeCheckoutForm" class="mt-5 grid gap-3 md:grid-cols-2">
+                    <input id="checkoutFullName" type="text" required placeholder="Nombre completo" class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none">
+                    <input id="checkoutContact" type="text" required placeholder="WhatsApp/Telegram" class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none">
+                    <input id="checkoutChatId" type="text" required placeholder="Chat ID Telegram" class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none">
+                    <input id="checkoutQuantity" type="number" min="1" value="1" required class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none">
+                    <textarea id="checkoutNotes" rows="3" placeholder="Notas del pedido (opcional)" class="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none md:col-span-2"></textarea>
+                    <button id="checkoutSubmit" type="submit" class="rounded-2xl bg-[var(--brand)] px-5 py-3 text-sm font-extrabold text-slate-900 transition hover:brightness-110 md:col-span-2">Generar pago exacto</button>
+                </form>
+
+                <div id="checkoutAlert" class="mt-4 hidden rounded-2xl border px-4 py-3 text-sm"></div>
+
+                <div id="checkoutPaymentBox" class="mt-5 hidden rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
+                    <p class="text-amber-200"><strong>Cuenta:</strong> <span id="checkoutAccount">-</span></p>
+                    <p class="mt-1 text-amber-200"><strong>Monto exacto:</strong> <span id="checkoutExactAmount">-</span></p>
+                    <p class="mt-1 text-amber-200"><strong>Concepto:</strong> <span id="checkoutConcept">-</span></p>
+                    <p id="checkoutExpiry" class="mt-2 text-xs text-amber-100"></p>
+                    <button id="checkoutVerifyBtn" type="button" class="mt-4 rounded-xl border border-amber-300/50 px-4 py-2 text-xs font-bold text-amber-100 hover:bg-amber-400/10">Ya pagué, verificar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let selectedProductId = null;
+
+        function showAlert(message, type = 'info') {
+            const alertEl = document.getElementById('checkoutAlert');
+            if (!alertEl) return;
+            alertEl.textContent = message;
+            alertEl.classList.remove('hidden');
+            if (type === 'error') {
+                alertEl.className = 'mt-4 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200';
+            } else if (type === 'success') {
+                alertEl.className = 'mt-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200';
+            } else {
+                alertEl.className = 'mt-4 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm text-cyan-100';
+            }
+        }
+
+        function fillPaymentBox(data) {
+            const box = document.getElementById('checkoutPaymentBox');
+            if (!box) return;
+            document.getElementById('checkoutAccount').textContent = data.transfer_account_number || '-';
+            document.getElementById('checkoutExactAmount').textContent = `$${Number(data.exact_amount || 0).toFixed(2)} MXN`;
+            document.getElementById('checkoutConcept').textContent = data.transfer_concept || '-';
+            document.getElementById('checkoutExpiry').textContent = data.expires_at ? `Vence: ${new Date(data.expires_at).toLocaleString('es-MX')}` : '';
+            box.classList.remove('hidden');
+        }
+
+        async function verifyStorePayment() {
+            const res = await fetch('/api/v1/store/my-order-intent');
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.has_intent) {
+                showAlert('No hay una orden activa para verificar.', 'error');
+                return;
+            }
+            fillPaymentBox(data);
+            if (data.status === 'paid' || data.status === 'consumed') {
+                showAlert('Pago confirmado. El vendedor fue notificado para entregar tu pedido.', 'success');
+            } else if (data.status === 'expired') {
+                showAlert('La orden expiró. Genera una nueva para continuar.', 'error');
+            } else {
+                showAlert('Aún no se refleja el pago. Intenta de nuevo en unos segundos.', 'info');
+            }
+        }
+
+        async function loadStore() {
+            const slug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
+            const titleEl = document.getElementById('storeTitle');
+            const descEl = document.getElementById('storeDescription');
+            const metaEl = document.getElementById('storeMeta');
+            const productsEl = document.getElementById('storeProducts');
+            const countEl = document.getElementById('storeProductCount');
+
+            try {
+                const res = await fetch(`/api/v1/store/${encodeURIComponent(slug)}`);
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.detail || 'No se pudo cargar la tienda');
+                }
+
+                document.title = `${data.store?.title || 'Tienda'} - HKRELHR`;
+                titleEl.textContent = data.store?.title || 'Tienda';
+                descEl.textContent = data.store?.description || 'Productos disponibles.';
+                countEl.textContent = `${(data.products || []).length} productos`;
+
+                metaEl.innerHTML = `
+                    <div class="glass rounded-3xl p-5"><p class="text-sm text-slate-400">Vendedor</p><p class="mt-2 text-lg font-bold text-white">${data.store?.owner_username || '-'}</p></div>
+                    <div class="glass rounded-3xl p-5"><p class="text-sm text-slate-400">Slug</p><p class="mt-2 text-lg font-bold text-cyan-300">/${data.store?.slug || '-'}</p></div>
+                    <div class="glass rounded-3xl p-5"><p class="text-sm text-slate-400">Contacto</p><p class="mt-2 text-lg font-bold text-white">${data.store?.contact_email || 'No configurado'}</p></div>
+                `;
+
+                const products = data.products || [];
+                if (!products.length) {
+                    productsEl.innerHTML = `<div class="glass rounded-3xl p-8 text-slate-300 md:col-span-2 xl:col-span-3">Esta tienda aún no tiene productos públicos activos.</div>`;
+                    return;
+                }
+
+                productsEl.innerHTML = products.map((product) => `
+                    <article class="glass rounded-3xl p-6">
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <h3 class="text-xl font-bold text-white">${product.nombre}</h3>
+                            <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-cyan-200">${product.tipo}</span>
+                        </div>
+                        <p class="min-h-[48px] text-sm text-slate-300">${product.descripcion || 'Sin descripción'}</p>
+                        <div class="mt-5 flex items-end justify-between gap-3">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-slate-400">Precio</p>
+                                <p class="text-3xl font-extrabold text-[var(--brand)]">$${Number(product.precio_publico || 0).toFixed(2)}</p>
+                            </div>
+                            <button type="button" data-buy-product-id="${product.id}" data-buy-product-name="${product.nombre}" data-buy-price="${Number(product.precio_publico || 0)}" class="rounded-2xl border border-white/20 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10">Comprar</button>
+                        </div>
+                    </article>
+                `).join('');
+
+                document.querySelectorAll('[data-buy-product-id]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        selectedProductId = Number(btn.getAttribute('data-buy-product-id'));
+                        const name = btn.getAttribute('data-buy-product-name') || 'Producto';
+                        const price = Number(btn.getAttribute('data-buy-price') || 0);
+                        const checkoutSection = document.getElementById('checkoutSection');
+                        const info = document.getElementById('checkoutProductInfo');
+                        if (info) info.textContent = `${name} - $${price.toFixed(2)} MXN`;
+                        if (checkoutSection) {
+                            checkoutSection.classList.remove('hidden');
+                            checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            } catch (err) {
+                titleEl.textContent = 'Tienda no disponible';
+                descEl.textContent = err.message || 'No se pudo cargar la tienda.';
+                metaEl.innerHTML = '';
+                productsEl.innerHTML = `<div class="glass rounded-3xl p-8 text-red-200">${err.message || 'No se pudo cargar la tienda.'}</div>`;
+                countEl.textContent = '0 productos';
+            }
+        }
+
+        document.getElementById('storeCheckoutForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const slug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
+            if (!selectedProductId) {
+                showAlert('Selecciona un producto antes de continuar.', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('checkoutSubmit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generando...';
+
+            try {
+                const payload = {
+                    product_id: selectedProductId,
+                    quantity: Number(document.getElementById('checkoutQuantity').value || 1),
+                    full_name: document.getElementById('checkoutFullName').value.trim(),
+                    contact: document.getElementById('checkoutContact').value.trim(),
+                    chat_id: document.getElementById('checkoutChatId').value.trim(),
+                    notes: document.getElementById('checkoutNotes').value.trim() || null,
+                };
+
+                const res = await fetch(`/api/v1/store/${encodeURIComponent(slug)}/create-order-intent`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.detail || 'No se pudo generar la orden');
+                }
+
+                fillPaymentBox(data);
+                showAlert('Orden creada. Realiza la transferencia exacta y luego verifica.', 'success');
+            } catch (err) {
+                showAlert(err.message || 'Error al generar la orden', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Generar pago exacto';
+            }
+        });
+
+        document.getElementById('checkoutVerifyBtn').addEventListener('click', async () => {
+            await verifyStorePayment();
+        });
+
+        loadStore();
+    </script>
+</body>
+</html>

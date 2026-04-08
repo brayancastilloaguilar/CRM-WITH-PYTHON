@@ -1,0 +1,78 @@
+﻿=============================================================================
+DESPLIEGUE A PRODUCCION - HKRELHR (hkrelhr.online)
+=============================================================================
+
+1) PREPARAR SERVIDOR
+=============================================================================
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y python3 python3-venv python3-pip nginx certbot python3-certbot-nginx git
+
+2) PUBLICAR CODIGO
+=============================================================================
+sudo mkdir -p /var/www/hkrelhr
+sudo chown -R $USER:$USER /var/www/hkrelhr
+cd /var/www/hkrelhr
+
+# opcion A: clonar repo
+# git clone <TU_REPO_URL> .
+
+# opcion B: copiar proyecto actual por rsync/scp
+
+3) ENTORNO PYTHON
+=============================================================================
+cd /var/www/hkrelhr
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r backend/requirements.txt
+
+4) ARCHIVO .ENV PRODUCCION
+=============================================================================
+cp .env.example .env
+nano .env
+
+Variables minimas obligatorias:
+- DATABASE_URL=postgresql://...
+- SECRET_KEY=...
+- APP_URL=https://hkrelhr.online
+- TELEGRAM_BOT_TOKEN=...
+- TELEGRAM_WEBHOOK_SECRET=...
+- SPIN_MAIL_IMAP_HOST=...
+- SPIN_MAIL_IMAP_PORT=993
+- SPIN_MAIL_USERNAME=...
+- SPIN_MAIL_PASSWORD=...
+- SPIN_MAIL_FOLDER=INBOX
+- SPIN_MAIL_POLLER_TOKEN=...
+
+5) SERVICIO SYSTEMD
+=============================================================================
+sudo cp configs/systemd/hkrelhr.service /etc/systemd/system/hkrelhr.service
+sudo systemctl daemon-reload
+sudo systemctl enable hkrelhr
+sudo systemctl restart hkrelhr
+sudo systemctl status hkrelhr --no-pager
+
+6) NGINX
+=============================================================================
+sudo cp configs/nginx/hkrelhr.conf /etc/nginx/sites-available/hkrelhr
+sudo ln -sf /etc/nginx/sites-available/hkrelhr /etc/nginx/sites-enabled/hkrelhr
+sudo nginx -t
+sudo systemctl reload nginx
+
+7) SSL (LET'S ENCRYPT)
+=============================================================================
+sudo certbot --nginx -d hkrelhr.online -m admin@hkrelhr.online --agree-tos --no-eff-email
+
+8) TELEGRAM WEBHOOK (CHAT ID BOT)
+=============================================================================
+curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
+    -H "Content-Type: application/json" \
+    -d '{"url":"https://hkrelhr.online/api/v1/payments/telegram/webhook","secret_token":"<TELEGRAM_WEBHOOK_SECRET>"}'
+
+9) VALIDACION FINAL
+=============================================================================
+curl -s https://hkrelhr.online/health
+curl -s https://hkrelhr.online/api/v1/payments/chat-id-helper
+
+Si /openapi.json no muestra HKRELHR API, el dominio sigue apuntando al backend equivocado.
+=============================================================================

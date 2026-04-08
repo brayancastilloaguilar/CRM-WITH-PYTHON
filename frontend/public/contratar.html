@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contratar - HKRELHR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #ecf4f7;
+            --muted: #9fb2bb;
+            --brand: #ff8e4c;
+            --brand2: #5fd1c7;
+            --panel: rgba(12, 28, 37, 0.72);
+            --line: rgba(255, 255, 255, 0.14);
+        }
+
+        body {
+            font-family: "Manrope", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 650px at -10% -20%, rgba(255, 142, 76, 0.28), transparent 55%),
+                radial-gradient(900px 500px at 110% 0%, rgba(95, 209, 199, 0.22), transparent 50%),
+                linear-gradient(160deg, #07131b 0%, #0c1e27 45%, #102a2d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: "Space Grotesk", sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .noise::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: radial-gradient(#ffffff 0.45px, transparent 0.45px);
+            background-size: 4px 4px;
+            z-index: -1;
+        }
+
+        .glass {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(14px);
+        }
+
+        .fade-up {
+            animation: fadeUp 700ms ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .plan-card {
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+        }
+
+        .plan-featured {
+            border-color: rgba(255, 142, 76, 0.6) !important;
+            box-shadow: 0 0 40px rgba(255, 142, 76, 0.12);
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+        }
+
+        .plans-carousel-shell {
+            position: relative;
+        }
+
+        .plans-carousel-track {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 0.35rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .plans-carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .plans-carousel-slide {
+            min-width: 84%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+        }
+
+        .plans-carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .plans-carousel-arrow {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--ink);
+            font-size: 1.1rem;
+            font-weight: 800;
+            transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+        }
+
+        .plans-carousel-arrow:active {
+            transform: scale(0.96);
+        }
+
+        .plans-carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .plans-carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .plans-carousel-dot {
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+            transition: transform 180ms ease, background-color 180ms ease, width 180ms ease;
+        }
+
+        .plans-carousel-dot.is-active {
+            width: 1.6rem;
+            background: var(--brand);
+        }
+
+        @media (min-width: 768px) {
+            .plans-carousel-track {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                overflow: visible;
+                gap: 1.5rem;
+                padding-bottom: 0;
+            }
+
+            .plans-carousel-slide {
+                min-width: 0;
+            }
+
+            .plans-carousel-controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Header -->
+    <header class="relative z-20">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 md:px-8">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-black text-slate-900">HK</div>
+                <div>
+                    <p class="text-lg font-extrabold">HKRELHR</p>
+                    <p class="text-xs text-[var(--muted)]">Control comercial en tiempo real</p>
+                </div>
+            </a>
+            <a href="/login" class="rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold text-white/90 transition hover:border-white/50 hover:bg-white/10">
+                Iniciar sesion
+            </a>
+        </nav>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-5 pb-20 pt-6 md:px-8 md:pt-10">
+
+        <!-- Hero -->
+        <div class="mb-12 text-center fade-up">
+            <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--brand2)]">Acceso al sistema</p>
+            <h1 class="text-4xl font-extrabold md:text-5xl">Empieza a controlar tu negocio<br class="hidden md:block"> <span class="text-[var(--brand)]">desde hoy</span></h1>
+            <p class="mx-auto mt-4 max-w-xl text-base text-[var(--muted)]">Cuatro planes flexibles. Sin contratos largos. Elige el periodo que mejor se adapte a tu negocio y cancela cuando quieras.</p>
+        </div>
+
+        <!-- Planes -->
+        <div class="mx-auto max-w-5xl fade-up mb-16">
+            <div class="plans-carousel-shell">
+                <div id="plansCarousel" class="plans-carousel-track">
+
+                <!-- Semanal -->
+                <div class="plans-carousel-slide">
+                <div class="plan-card glass rounded-3xl p-7 flex flex-col h-full">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white/70">Semanal</span>
+                    </div>
+                    <div class="mb-2 flex items-end gap-2">
+                        <span class="text-5xl font-extrabold text-white">$35</span>
+                        <div class="pb-1 text-[var(--muted)]">
+                            <span class="text-sm font-semibold">MXN</span>
+                            <span class="block text-xs">por semana</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 text-xs text-[var(--muted)]">~$5 MXN al dia. Cancela en cualquier momento.</p>
+                    <ul class="mb-8 space-y-2 text-sm flex-1">
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Gestion de clientes ilimitada</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Registro de ventas automatico</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Catalogo de productos</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Finanzas por periodo</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Top productos del mes</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Alertas Telegram</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Seguridad y logs de acceso</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Acceso movil y escritorio</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Soporte por mensaje</span></li>
+                    </ul>
+                    <button onclick="mostrarFormulario('semanal', 'Semanal — $35 MXN / semana')" class="block w-full rounded-2xl border border-white/20 py-3.5 text-center text-sm font-extrabold text-white transition hover:bg-white/10">
+                        Elegir este plan
+                    </button>
+                </div>
+                </div>
+
+                <!-- Quincenal -->
+                <div class="plans-carousel-slide">
+                <div class="plan-card plan-featured glass rounded-3xl p-7 flex flex-col h-full">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="rounded-full bg-orange-400/20 px-3 py-1 text-xs font-bold text-orange-300">Quincenal</span>
+                        <span class="rounded-full bg-blue-400/20 px-3 py-1 text-xs font-bold text-blue-300">⚡ Popular</span>
+                    </div>
+                    <div class="mb-2 flex items-end gap-2">
+                        <span class="text-5xl font-extrabold text-white">$60</span>
+                        <div class="pb-1 text-[var(--muted)]">
+                            <span class="text-sm font-semibold">MXN</span>
+                            <span class="block text-xs">por 15 dias</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 text-xs text-[var(--muted)]">~$4 MXN al dia. Ahorra vs el plan semanal.</p>
+                    <ul class="mb-8 space-y-2 text-sm flex-1">
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Gestion de clientes ilimitada</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Registro de ventas automatico</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Catalogo de productos</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Finanzas por periodo</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Top productos del mes</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Alertas Telegram</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Seguridad y logs de acceso</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Acceso movil y escritorio</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Soporte por mensaje</span></li>
+                    </ul>
+                    <button onclick="mostrarFormulario('quincenal', 'Quincenal — $60 MXN / 15 dias')" class="block w-full rounded-2xl bg-[var(--brand)] py-3.5 text-center text-sm font-extrabold text-slate-900 transition hover:brightness-110">
+                        Elegir este plan
+                    </button>
+                </div>
+                </div>
+
+                <!-- Mensual -->
+                <div class="plans-carousel-slide">
+                <div class="plan-card glass rounded-3xl p-7 flex flex-col h-full">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-300">Mensual</span>
+                        <span class="rounded-full bg-emerald-400/20 px-3 py-1 text-xs font-bold text-emerald-300">Mejor precio</span>
+                    </div>
+                    <div class="mb-2 flex items-end gap-2">
+                        <span class="text-5xl font-extrabold text-white">$99</span>
+                        <div class="pb-1 text-[var(--muted)]">
+                            <span class="text-sm font-semibold">MXN</span>
+                            <span class="block text-xs">por 1 mes</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 text-xs text-[var(--muted)]">~$3.30 MXN al dia. El mas economico de todos.</p>
+                    <ul class="mb-8 space-y-2 text-sm flex-1">
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Gestion de clientes ilimitada</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Registro de ventas automatico</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Catalogo de productos</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Finanzas por periodo</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Top productos del mes</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Alertas Telegram</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Seguridad y logs de acceso</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Acceso movil y escritorio</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Soporte por mensaje</span></li>
+                    </ul>
+                    <button onclick="mostrarFormulario('mensual', 'Mensual — $99 MXN / mes')" class="block w-full rounded-2xl border border-emerald-400/40 py-3.5 text-center text-sm font-extrabold text-emerald-300 transition hover:bg-emerald-400/10">
+                        Elegir este plan
+                    </button>
+                </div>
+                </div>
+
+                <!-- Suprema -->
+                <div class="plans-carousel-slide">
+                <div class="plan-card glass rounded-3xl p-7 flex flex-col h-full border border-fuchsia-400/35">
+                    <div class="mb-5 flex items-center justify-between">
+                        <span class="rounded-full bg-fuchsia-400/20 px-3 py-1 text-xs font-bold text-fuchsia-200">Suprema</span>
+                        <span class="rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-bold text-cyan-200">Tienda propia</span>
+                    </div>
+                    <div class="mb-2 flex items-end gap-2">
+                        <span class="text-5xl font-extrabold text-white">$250</span>
+                        <div class="pb-1 text-[var(--muted)]">
+                            <span class="text-sm font-semibold">MXN</span>
+                            <span class="block text-xs">por 1 mes</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 text-xs text-[var(--muted)]">Plan premium con tienda virtual propia y control comercial completo.</p>
+                    <ul class="mb-8 space-y-2 text-sm flex-1">
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Todo lo incluido en el plan mensual</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Tienda virtual pública con tus productos</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Control de activación y moderación desde superadmin</span></li>
+                        <li class="check-item"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Preparado para checkout de tienda en fase siguiente</span></li>
+                    </ul>
+                    <button onclick="mostrarFormulario('suprema', 'Suprema — $250 MXN / mes')" class="block w-full rounded-2xl bg-fuchsia-400 py-3.5 text-center text-sm font-extrabold text-slate-950 transition hover:brightness-110">
+                        Elegir este plan
+                    </button>
+                </div>
+                </div>
+
+                </div>
+
+                <div class="plans-carousel-controls" aria-label="Navegacion de planes en movil">
+                    <button id="planCarouselPrev" type="button" class="plans-carousel-arrow" aria-label="Plan anterior">&#8249;</button>
+                    <div id="planCarouselDots" class="plans-carousel-dots" aria-hidden="true"></div>
+                    <button id="planCarouselNext" type="button" class="plans-carousel-arrow" aria-label="Plan siguiente">&#8250;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de contacto para pago -->
+        <div id="formSection" class="mx-auto max-w-lg hidden fade-up" id="pagar">
+            <div class="glass rounded-3xl p-8">
+                <h2 class="mb-2 text-2xl font-extrabold">Solicitar acceso</h2>
+                <p class="mb-6 text-sm text-[var(--muted)]">Generaremos tu orden con monto exacto para validacion automatica. Una vez confirmado por webhook, se habilita tu registro.</p>
+
+                <div id="allyInfo" class="hidden mb-5 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 px-5 py-4 text-sm text-cyan-100"></div>
+
+                <div id="formAlert" class="hidden mb-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200"></div>
+
+                <form id="contratarForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--muted)] mb-1">Plan elegido</label>
+                        <div id="planSeleccionadoDisplay" class="w-full rounded-xl border border-orange-400/30 bg-orange-400/10 px-4 py-3 text-[var(--brand)] font-bold text-sm"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--muted)] mb-1">Nombre completo</label>
+                        <input type="text" id="inputNombre" required placeholder="Tu nombre"
+                               class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-orange-400/60 focus:ring-2 focus:ring-orange-400/20">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--muted)] mb-1">WhatsApp o Telegram</label>
+                        <input type="text" id="inputContacto" required placeholder="+52 55 1234 5678 o @usuario"
+                               class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-orange-400/60 focus:ring-2 focus:ring-orange-400/20">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--muted)] mb-1">Chat ID de Telegram <span class="text-red-300">*</span></label>
+                        <input type="text" id="inputChatId" required placeholder="Ej. 123456789"
+                               class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-orange-400/60 focus:ring-2 focus:ring-orange-400/20">
+                        <p class="mt-2 text-xs text-[var(--muted)]">No sabes como obtenerlo? <a id="chatIdHelpLink" href="#" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-dotted underline-offset-2">da click aqui</a></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-[var(--muted)] mb-1">¿A que negocio o uso le daras? <span class="text-white/30">(opcional)</span></label>
+                        <textarea id="inputNegocio" rows="3" placeholder="Ej. Venta de ropa, servicios, etc."
+                               class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-orange-400/60 focus:ring-2 focus:ring-orange-400/20 resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full rounded-2xl bg-[var(--brand)] py-4 text-base font-extrabold text-slate-900 transition hover:brightness-110 disabled:opacity-50">
+                        Generar pago exacto
+                    </button>
+                </form>
+
+                <div id="paymentInstructions" class="hidden mt-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
+                    <h3 class="font-bold text-amber-300">Instrucciones de transferencia</h3>
+                    <div class="mt-3 space-y-2 text-sm">
+                        <p class="text-amber-100"><strong>Numero para transferir:</strong> <span id="paymentAccountNumber">-</span></p>
+                        <p class="text-amber-100"><strong>Cantidad exacta:</strong> <span id="paymentExactAmount">-</span></p>
+                        <p class="text-amber-100"><strong>Concepto:</strong> <span id="paymentConcept">-</span></p>
+                    </div>
+                    <p id="paymentExactMessage" class="mt-3 text-sm text-amber-100"></p>
+                    <p id="paymentExpiryMessage" class="mt-2 text-xs text-amber-200"></p>
+                    <button id="checkPaymentBtn" type="button" class="mt-4 w-full rounded-xl border border-amber-300/40 px-4 py-2.5 text-sm font-bold text-amber-100 hover:bg-amber-400/10">Ya realice la transferencia, verificar estado</button>
+                </div>
+
+                <div id="registerAfterPay" class="hidden mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+                    <h3 class="font-bold text-emerald-300">Pago confirmado, crea tu cuenta</h3>
+                    <form id="registerForm" class="mt-4 space-y-3">
+                        <input id="registerUsername" type="text" required placeholder="Usuario" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20">
+                        <input id="registerPassword" type="password" required placeholder="Contraseña" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20">
+                        <input id="registerTlgId" type="number" required placeholder="Telegram ID (obligatorio)" class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/25 outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20">
+                        <button id="registerBtn" type="submit" class="w-full rounded-xl bg-emerald-500 py-3 text-sm font-extrabold text-slate-900 hover:brightness-110">Crear cuenta y activar membresia</button>
+                    </form>
+                </div>
+
+                <p class="mt-5 text-center text-xs text-[var(--muted)]">La orden expira en 1 hora si no se paga. Si pagas y cierras el navegador, podras continuar luego en este mismo dispositivo mientras la orden exista.</p>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="mx-auto mt-16 max-w-2xl">
+            <h2 class="mb-8 text-2xl font-extrabold text-center">Preguntas frecuentes</h2>
+            <div class="space-y-4">
+                <details class="glass rounded-2xl px-6 py-5 cursor-pointer">
+                    <summary class="font-semibold text-white select-none">¿Como funciona el pago?</summary>
+                    <p class="mt-3 text-sm text-[var(--muted)]">El sistema genera un monto exacto (ej. 60.02) para validar automaticamente en cuanto tu transferencia sea recibida. Si transfieres otra cantidad, la activacion no se valida en automatico.</p>
+                </details>
+                <details class="glass rounded-2xl px-6 py-5 cursor-pointer">
+                    <summary class="font-semibold text-white select-none">¿Puedo cancelar cuando quiera?</summary>
+                    <p class="mt-3 text-sm text-[var(--muted)]">Si. Al no renovar la semana siguiente, tu acceso se desactiva automaticamente. Sin cargos adicionales ni penalizaciones, pero no hay reembolsos.</p>
+                </details>
+                <details class="glass rounded-2xl px-6 py-5 cursor-pointer">
+                    <summary class="font-semibold text-white select-none">¿En cuanto tiempo me dan acceso?</summary>
+                    <p class="mt-3 text-sm text-[var(--muted)]">Cuando el webhook valida el deposito y confirma el monto exacto, tu registro se habilita inmediatamente.</p>
+                </details>
+                <details class="glass rounded-2xl px-6 py-5 cursor-pointer">
+                    <summary class="font-semibold text-white select-none">¿Cuantos dispositivos puedo usar?</summary>
+                    <p class="mt-3 text-sm text-[var(--muted)]">Puedes acceder desde computadora y celular. El sistema permite multiples sesiones activas y puedes verlas y administrarlas desde el panel de seguridad.</p>
+                </details>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-white/10 py-8 mt-16">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 text-sm text-[var(--muted)] md:flex-row md:px-8">
+            <p>Copyright 2026 HKRELHR. Todos los derechos reservados.</p>
+            <a href="/" class="hover:text-white transition">Volver a inicio</a>
+        </div>
+    </footer>
+
+    <script>
+        const CHECKOUT_COOKIE = 'hkrelhr_checkout_state';
+        const ALLY_ID_COOKIE = 'hkrelhr_ally_id';
+        const ALLY_ID_STORAGE = 'hkrelhr_ally_id';
+
+        let planSeleccionado = '';
+        let planCodeSeleccionado = '';
+        let pollTimer = null;
+
+        const queryParams = new URLSearchParams(window.location.search);
+
+        function getStoredAllyId() {
+            const fromCookie = getCookie(ALLY_ID_COOKIE);
+            const fromStorage = localStorage.getItem(ALLY_ID_STORAGE);
+            return fromCookie || fromStorage || '';
+        }
+
+        function persistAllyId(allyId) {
+            if (!allyId) return;
+            setCookie(ALLY_ID_COOKIE, allyId, 60 * 60 * 24 * 30);
+            localStorage.setItem(ALLY_ID_STORAGE, allyId);
+        }
+
+        const allyIdFromUrl = queryParams.get('ally_id') || '';
+        const effectiveAllyId = allyIdFromUrl || getStoredAllyId();
+        if (allyIdFromUrl) {
+            persistAllyId(allyIdFromUrl);
+        }
+
+        function setCookie(name, value, maxAgeSeconds) {
+            document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAgeSeconds}; samesite=lax`;
+        }
+
+        function getCookie(name) {
+            const prefix = `${name}=`;
+            const parts = document.cookie.split(';').map((x) => x.trim());
+            const found = parts.find((p) => p.startsWith(prefix));
+            if (!found) return null;
+            return decodeURIComponent(found.substring(prefix.length));
+        }
+
+        function deleteCookie(name) {
+            document.cookie = `${name}=; path=/; max-age=0; samesite=lax`;
+        }
+
+        function saveCheckoutState(state) {
+            setCookie(CHECKOUT_COOKIE, JSON.stringify(state), 60 * 60);
+        }
+
+        function readCheckoutState() {
+            const raw = getCookie(CHECKOUT_COOKIE);
+            if (!raw) return null;
+            try {
+                return JSON.parse(raw);
+            } catch {
+                deleteCookie(CHECKOUT_COOKIE);
+                return null;
+            }
+        }
+
+        function restoreCheckoutStateUI() {
+            const state = readCheckoutState();
+            if (!state) return;
+
+            const now = Date.now();
+            if (state.expiresAtMs && now > state.expiresAtMs) {
+                deleteCookie(CHECKOUT_COOKIE);
+                return;
+            }
+
+            if (state.planCode) planCodeSeleccionado = state.planCode;
+            if (state.planLabel) planSeleccionado = state.planLabel;
+
+            const sec = document.getElementById('formSection');
+            const disp = document.getElementById('planSeleccionadoDisplay');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            const paymentExactMessage = document.getElementById('paymentExactMessage');
+            const paymentExpiryMessage = document.getElementById('paymentExpiryMessage');
+            const paymentAccountNumber = document.getElementById('paymentAccountNumber');
+            const paymentExactAmount = document.getElementById('paymentExactAmount');
+            const paymentConcept = document.getElementById('paymentConcept');
+
+            sec.classList.remove('hidden');
+            if (disp && state.planLabel) disp.textContent = state.planLabel;
+
+            if (state.exactMessage || state.expiresText) {
+                paymentInstructions.classList.remove('hidden');
+                paymentExactMessage.textContent = state.exactMessage || '';
+                paymentExpiryMessage.textContent = state.expiresText || '';
+                if (paymentAccountNumber) paymentAccountNumber.textContent = state.accountNumber || '-';
+                if (paymentExactAmount) paymentExactAmount.textContent = state.exactAmount || '-';
+                if (paymentConcept) paymentConcept.textContent = state.transferConcept || '-';
+            }
+        }
+
+        function mostrarFormulario(planCode, planLabel) {
+            planCodeSeleccionado = planCode || '';
+            planSeleccionado = planLabel || '';
+            const sec = document.getElementById('formSection');
+            const disp = document.getElementById('planSeleccionadoDisplay');
+            const allyInfo = document.getElementById('allyInfo');
+            if (disp && planLabel) disp.textContent = planLabel;
+            if (effectiveAllyId) {
+                allyInfo.textContent = `Compra referida detectada. ally_id: ${effectiveAllyId}`;
+                allyInfo.classList.remove('hidden');
+            }
+            saveCheckoutState({
+                planCode: planCodeSeleccionado,
+                planLabel: planSeleccionado,
+                allyId: effectiveAllyId || null,
+                expiresAtMs: Date.now() + (60 * 60 * 1000),
+            });
+            sec.classList.remove('hidden');
+            setTimeout(() => {
+                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
+        }
+
+        function initPlansCarousel() {
+            const carousel = document.getElementById('plansCarousel');
+            const prevBtn = document.getElementById('planCarouselPrev');
+            const nextBtn = document.getElementById('planCarouselNext');
+            const dotsContainer = document.getElementById('planCarouselDots');
+            const slides = Array.from(carousel?.querySelectorAll('.plans-carousel-slide') || []);
+
+            if (!carousel || !prevBtn || !nextBtn || !slides.length || !dotsContainer) return;
+
+            dotsContainer.innerHTML = slides.map((_, index) => `<span class="plans-carousel-dot${index === 0 ? ' is-active' : ''}"></span>`).join('');
+            const dots = Array.from(dotsContainer.querySelectorAll('.plans-carousel-dot'));
+
+            const updateActiveDot = () => {
+                if (window.innerWidth >= 768) {
+                    dots.forEach((dot, index) => dot.classList.toggle('is-active', index === 0));
+                    return;
+                }
+
+                const carouselCenter = carousel.scrollLeft + (carousel.clientWidth / 2);
+                let activeIndex = 0;
+                let minDistance = Number.POSITIVE_INFINITY;
+
+                slides.forEach((slide, index) => {
+                    const slideCenter = slide.offsetLeft + (slide.clientWidth / 2);
+                    const distance = Math.abs(slideCenter - carouselCenter);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        activeIndex = index;
+                    }
+                });
+
+                dots.forEach((dot, index) => dot.classList.toggle('is-active', index === activeIndex));
+            };
+
+            const scrollToSlide = (direction) => {
+                if (window.innerWidth >= 768) return;
+                const activeIndex = dots.findIndex((dot) => dot.classList.contains('is-active'));
+                const safeIndex = activeIndex >= 0 ? activeIndex : 0;
+                const nextIndex = Math.max(0, Math.min(slides.length - 1, safeIndex + direction));
+                slides[nextIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            };
+
+            prevBtn.addEventListener('click', () => scrollToSlide(-1));
+            nextBtn.addEventListener('click', () => scrollToSlide(1));
+            carousel.addEventListener('scroll', updateActiveDot, { passive: true });
+            window.addEventListener('resize', updateActiveDot);
+            updateActiveDot();
+
+            if (window.innerWidth < 768 && slides[1]) {
+                slides[1].scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+                updateActiveDot();
+            }
+        }
+
+        function renderIntentStatus(data) {
+            const state = readCheckoutState() || {};
+            const formAlert = document.getElementById('formAlert');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            const paymentExactMessage = document.getElementById('paymentExactMessage');
+            const paymentExpiryMessage = document.getElementById('paymentExpiryMessage');
+            const paymentAccountNumber = document.getElementById('paymentAccountNumber');
+            const paymentExactAmount = document.getElementById('paymentExactAmount');
+            const paymentConcept = document.getElementById('paymentConcept');
+            const registerAfterPay = document.getElementById('registerAfterPay');
+
+            if (!data || !data.has_intent) return;
+
+            paymentInstructions.classList.remove('hidden');
+            paymentExactMessage.textContent = `Transfiere exactamente $${Number(data.exact_amount || 0).toFixed(2)} MXN para activar ${data.plan_label || 'tu plan'}.`;
+            paymentExpiryMessage.textContent = data.expires_at ? `Vence: ${new Date(data.expires_at).toLocaleString('es-MX')}` : '';
+            if (paymentAccountNumber) paymentAccountNumber.textContent = data.transfer_account_number || state.accountNumber || '-';
+            if (paymentExactAmount) paymentExactAmount.textContent = `$${Number(data.exact_amount || 0).toFixed(2)} MXN`;
+            if (paymentConcept) paymentConcept.textContent = data.transfer_concept || state.transferConcept || '-';
+            saveCheckoutState({
+                planCode: data.plan_code || planCodeSeleccionado,
+                planLabel: data.plan_label ? `${data.plan_label}` : planSeleccionado,
+                exactMessage: paymentExactMessage.textContent,
+                expiresText: paymentExpiryMessage.textContent,
+                accountNumber: data.transfer_account_number || state.accountNumber || '',
+                exactAmount: `$${Number(data.exact_amount || 0).toFixed(2)} MXN`,
+                transferConcept: data.transfer_concept || state.transferConcept || '',
+                allyId: effectiveAllyId || null,
+                expiresAtMs: data.expires_at ? new Date(data.expires_at).getTime() : Date.now() + (60 * 60 * 1000),
+            });
+
+            if (data.status === 'paid') {
+                formAlert.textContent = 'Pago confirmado. Ya puedes crear tu cuenta.';
+                formAlert.className = 'mb-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200';
+                formAlert.classList.remove('hidden');
+                registerAfterPay.classList.remove('hidden');
+                const currentState = readCheckoutState() || {};
+                saveCheckoutState({ ...currentState, status: 'paid' });
+            } else if (data.status === 'consumed') {
+                formAlert.textContent = 'Esta orden ya fue usada para crear una cuenta.';
+                formAlert.className = 'mb-5 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 text-sm text-blue-200';
+                formAlert.classList.remove('hidden');
+                deleteCookie(CHECKOUT_COOKIE);
+            } else if (data.status === 'expired') {
+                formAlert.textContent = 'La orden expiro. Genera una nueva para continuar.';
+                formAlert.className = 'mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200';
+                formAlert.classList.remove('hidden');
+                deleteCookie(CHECKOUT_COOKIE);
+            }
+        }
+
+        async function checkIntentStatus() {
+            const res = await fetch('/api/v1/payments/my-intent', { credentials: 'same-origin' });
+            if (!res.ok) return;
+            const data = await res.json();
+            renderIntentStatus(data);
+            if (data.status === 'paid' || data.status === 'consumed' || data.status === 'expired') {
+                if (pollTimer) {
+                    clearInterval(pollTimer);
+                    pollTimer = null;
+                }
+            }
+        }
+
+        document.getElementById('contratarForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('inputNombre').value.trim();
+            const contacto = document.getElementById('inputContacto').value.trim();
+            const chatId = document.getElementById('inputChatId').value.trim();
+            const negocio = document.getElementById('inputNegocio').value.trim();
+            const btn = document.getElementById('submitBtn');
+            const alert = document.getElementById('formAlert');
+            const paymentInstructions = document.getElementById('paymentInstructions');
+            const paymentExactMessage = document.getElementById('paymentExactMessage');
+            const paymentExpiryMessage = document.getElementById('paymentExpiryMessage');
+            const paymentAccountNumber = document.getElementById('paymentAccountNumber');
+            const paymentExactAmount = document.getElementById('paymentExactAmount');
+            const paymentConcept = document.getElementById('paymentConcept');
+
+            if (!nombre || !contacto || !chatId || !planCodeSeleccionado) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            try {
+                const res = await fetch('/api/v1/payments/create-intent', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        plan_code: planCodeSeleccionado,
+                        full_name: nombre,
+                        contact: contacto,
+                        chat_id: chatId,
+                        business_note: negocio,
+                        ally_id: effectiveAllyId || null,
+                    }),
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.detail || 'No se pudo crear la orden de pago');
+                }
+
+                paymentInstructions.classList.remove('hidden');
+                paymentExactMessage.textContent = data.transfer_message;
+                paymentExpiryMessage.textContent = `Vence: ${new Date(data.expires_at).toLocaleString('es-MX')}`;
+                if (paymentAccountNumber) paymentAccountNumber.textContent = data.transfer_account_number || '-';
+                if (paymentExactAmount) paymentExactAmount.textContent = `$${Number(data.exact_amount || 0).toFixed(2)} MXN`;
+                if (paymentConcept) paymentConcept.textContent = data.transfer_concept || '-';
+                alert.textContent = 'Orden creada. Haz la transferencia exacta y luego pulsa verificar.';
+                alert.className = 'mb-5 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 text-sm text-blue-200';
+                alert.classList.remove('hidden');
+                btn.textContent = 'Orden generada ✓';
+                saveCheckoutState({
+                    planCode: data.plan_code,
+                    planLabel: data.plan_label,
+                    exactMessage: data.transfer_message,
+                    expiresText: `Vence: ${new Date(data.expires_at).toLocaleString('es-MX')}`,
+                    accountNumber: data.transfer_account_number || '',
+                    exactAmount: `$${Number(data.exact_amount || 0).toFixed(2)} MXN`,
+                    transferConcept: data.transfer_concept || '',
+                    allyId: effectiveAllyId || null,
+                    expiresAtMs: new Date(data.expires_at).getTime(),
+                    status: data.status,
+                });
+
+                if (!pollTimer) {
+                    pollTimer = setInterval(checkIntentStatus, 15000);
+                }
+                await checkIntentStatus();
+            } catch (err) {
+                alert.textContent = err.message || 'Error al generar el pago';
+                alert.className = 'mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200';
+                alert.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Generar pago exacto';
+            }
+        });
+
+        document.getElementById('checkPaymentBtn').addEventListener('click', async function() {
+            await checkIntentStatus();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('registerBtn');
+            const alert = document.getElementById('formAlert');
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const tlgIdRaw = document.getElementById('registerTlgId').value.trim();
+
+            if (!tlgIdRaw || Number.isNaN(Number(tlgIdRaw))) {
+                alert.textContent = 'El Telegram ID es obligatorio para crear la cuenta.';
+                alert.className = 'mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200';
+                alert.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Creando cuenta...';
+
+            try {
+                const payload = {
+                    username,
+                    password,
+                    tlg_id: Number(tlgIdRaw),
+                    membership_level: 'basic',
+                    ally_id: null,
+                    active: true,
+                    banned: false,
+                    is_super_admin: false,
+                    telegram_chat_id: null,
+                };
+
+                const res = await fetch('/api/v1/users/register', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.detail || 'No se pudo crear la cuenta');
+                }
+
+                alert.textContent = 'Cuenta creada y membresia activada. Ahora inicia sesion.';
+                alert.className = 'mb-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200';
+                alert.classList.remove('hidden');
+                btn.textContent = 'Cuenta creada ✓';
+                deleteCookie(CHECKOUT_COOKIE);
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1500);
+            } catch (err) {
+                alert.textContent = err.message || 'Error al crear cuenta';
+                alert.className = 'mb-5 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200';
+                alert.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Crear cuenta y activar membresia';
+            }
+        });
+
+        restoreCheckoutStateUI();
+        initPlansCarousel();
+        (async function loadChatIdHelp() {
+            try {
+                const res = await fetch('/api/v1/payments/chat-id-helper', { credentials: 'same-origin' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const linkEl = document.getElementById('chatIdHelpLink');
+                if (!linkEl) return;
+                if (data?.ok && data?.bot_url) {
+                    linkEl.href = data.bot_url;
+                    linkEl.title = data.message || 'Abrir bot de Telegram';
+                } else {
+                    linkEl.href = 'https://t.me';
+                }
+            } catch (err) {
+                console.error('No se pudo cargar ayuda de Chat ID:', err);
+            }
+        })();
+        checkIntentStatus();
+    </script>
+</body>
+</html>

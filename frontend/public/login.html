@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HKRELHR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="/css/styles.css?v=4" rel="stylesheet">
+</head>
+<body class="theme-bg noise text-white">
+    <div class="min-h-screen flex items-center justify-center px-4 py-10">
+        <div class="glass-panel w-full max-w-lg overflow-hidden rounded-[32px] shadow-[0_30px_80px_-40px_rgba(15,23,42,0.9)]">
+            <div class="px-8 py-8 sm:px-10">
+                <div class="mb-8 text-center">
+                    <p class="text-sm uppercase tracking-[0.3em] text-slate-400">HKRELHR</p>
+                    <h1 class="brand-heading mt-4 text-4xl font-bold text-white">Inicia sesion</h1>
+                    <p class="mt-3 text-slate-400">Accede al panel de control de clientes y finanzas.</p>
+                </div>
+                <div id="alert" class="hidden mb-5 rounded-3xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200"></div>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2" for="username">Usuario</label>
+                        <input id="username" name="username" type="text" required class="w-full rounded-3xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 outline-none shadow-inner shadow-black/20 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" placeholder="ej. admin" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2" for="password">Contraseña</label>
+                        <div class="relative">
+                            <input id="password" name="password" type="password" required class="w-full rounded-3xl border border-slate-700 bg-slate-950/70 px-4 py-3 pr-14 text-white placeholder:text-slate-500 outline-none shadow-inner shadow-black/20 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" placeholder="••••••••" />
+                            <button id="togglePassword" type="button" aria-label="Mostrar contraseña" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-300 hover:text-white hover:border-slate-500">
+                                Ver
+                            </button>
+                        </div>
+                    </div>
+                    <button id="loginButton" type="submit" class="brand-button w-full rounded-3xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-orange-400/60">Entrar</button>
+                </form>
+                <p class="mt-6 text-center text-sm text-slate-400">¿No tienes cuenta? Contacta al administrador de HKRELHR.</p>
+            </div>
+        </div>
+    </div>
+    <script src="/js/login.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+﻿=============================================================================
+INSTRUCCIONES DE INSTALACIÓN - HKRELHR
+=============================================================================
+
+REQUISITOS PREVIOS:
+------------------
+- Ubuntu 22.04 LTS
+- Python 3.11+
+- PostgreSQL 15+
+- Redis 7+
+- Nginx 1.24+
+
+PASOS RÁPIDOS:
+--------------
+
+1. Instalar dependencias del sistema:
+   sudo apt update && sudo apt upgrade -y
+   sudo apt install -y python3-pip python3-venv nginx postgresql redis-server ufw fail2ban
+
+2. Configurar base de datos:
+   sudo -u postgres psql
+   CREATE DATABASE hkrelhr;
+   CREATE USER hkrelhr_user WITH PASSWORD 'tu_contraseña';
+   GRANT ALL PRIVILEGES ON DATABASE hkrelhr TO hkrelhr_user;
+   \q
+
+3. Configurar Redis:
+   sudo systemctl enable redis
+   sudo systemctl start redis
+
+4. Crear entorno virtual Python:
+   cd backend
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+5. Configurar .env (copiar desde .env.example)
+
+6. Ejecutar migraciones:
+   alembic upgrade head
+
+7. Crear usuario admin:
+   python scripts/create_admin.py
+
+8. Configurar servicio systemd:
+   sudo cp configs/systemd/hkrelhr.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable hkrelhr
+   sudo systemctl start hkrelhr
+
+9. Configurar Nginx:
+   sudo cp configs/nginx/hkrelhr.conf /etc/nginx/sites-available/
+   sudo ln -s /etc/nginx/sites-available/hkrelhr.conf /etc/nginx/sites-enabled/
+   sudo nginx -t
+   sudo systemctl reload nginx
+
+10. Configurar SSL:
+    sudo apt install certbot python3-certbot-nginx
+    sudo certbot --nginx -d hkrelhr.online
+
+Para más detalles, consultar DEPLOY.txt
+=============================================================================

@@ -1,0 +1,15 @@
+﻿fastapi==0.100.1
+uvicorn[standard]==0.23.2
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.12.1
+redis==5.0.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+httpx==0.25.1
+python-telegram-bot==20.6
+mercadopago==2.2.0
+python-dotenv==1.0.0
+pydantic==1.10.13
+pyrogram==2.0.106
